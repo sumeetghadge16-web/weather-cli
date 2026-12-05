@@ -1,0 +1,27 @@
+[project]
+name = "weather-cli"
+version = "1.0.0"
+description = "Vibe-coded 5-day Weather CLI powered by Open-Meteo"
+authors = [{ name = "Sumeet Ghadge", email = "mca2026.sumeetg@isu.ac.in" }]
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "requests>=2.31,<3.0",
+    "rich>=13.7,<15.0",
+]
+
+[project.scripts]
+weather-cli = "weather_cli.cli:main"
+
+[tool.poetry]
+packages = [{ include = "weather_cli" }]
+
+[tool.poetry.group.dev.dependencies]
+pytest = ">=8.0"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
